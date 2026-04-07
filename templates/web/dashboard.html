@@ -1,0 +1,456 @@
+﻿<!DOCTYPE html>
+{% load static %}
+<html lang='en'>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Dashboard - Real Madrid History Showcase</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+              rel="stylesheet" />
+        <link rel="stylesheet"
+              href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap"
+              rel="stylesheet">
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+        <link rel="shortcut icon"
+              href="{% static 'images/logo/logo.png' %}"
+              type="image/x-icon">
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="{% url 'index' %}">
+                    <img src="{% static 'images/logo/logo.png' %}"
+                         alt="Real Madrid Logo"
+                         height="50"
+                         class="logo-glow" />
+                    <span class="brand-text ms-2">REAL MADRID</span>
+                </a>
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'index' %}"><i class="fas fa-home"></i> Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'trophies' %}"><i class="fas fa-trophy"></i> Trophies</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'players' %}"><i class="fas fa-user"></i> Legendary Players</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'gallery' %}"><i class="fas fa-images"></i> Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'about' %}"><i class="fas fa-info-circle"></i> About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'contact' %}"><i class="fas fa-envelope"></i> Contact</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle"
+                               href="#"
+                               role="button"
+                               data-bs-toggle="dropdown"><i class="fas fa-user-circle"></i> Account</a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <a class="dropdown-item active" href="{% url 'dashboard' %}">Dashboard</a>
+                                </li>
+                                <li>
+                                    <span class="dropdown-item-text text-muted">{{ request.user.username }}</span>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="{% url 'logout' %}">Logout</a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <header class="page-header py-5"
+                style="background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('{% static 'images/stadium/bernabeu.jpg' %}')">
+            <div class="container text-center text-white">
+                <h1 class="display-5 fw-bold">Welcome, {{ request.user.first_name|default:request.user.username }}</h1>
+                <p class="lead mb-0" style="color: rgba(255,255,255,0.8);">Your Real Madrid fan dashboard - Live scores, fixtures & standings</p>
+            </div>
+        </header>
+
+        <main class="container my-5">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags|default:'info' }}" role="alert">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <!-- Profile Card -->
+                    <div class="content-card mb-4 animate-in">
+                        <h2 class="section-heading"><i class="fas fa-user-circle me-2" style="color: var(--gold);"></i>Profile</h2>
+                        <div class="section-divider"></div>
+                        <div class="row gy-3">
+                            <div class="col-md-6">
+                                <strong>Username</strong>
+                                <p class="mb-0">{{ request.user.username }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Email</strong>
+                                <p class="mb-0">{{ request.user.email }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>First Name</strong>
+                                <p class="mb-0">{{ request.user.first_name|default:'Not set' }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Last Name</strong>
+                                <p class="mb-0">{{ request.user.last_name|default:'Not set' }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Joined</strong>
+                                <p class="mb-0">{{ request.user.date_joined|date:'F j, Y' }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Last Login</strong>
+                                <p class="mb-0">{{ request.user.last_login|date:'F j, Y g:i A'|default:'First login' }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Matches Section -->
+                    <div class="content-card mb-4 animate-in" style="animation-delay: 0.1s;">
+                        <h2 class="section-heading"><i class="fas fa-futbol me-2" style="color: var(--gold);"></i>Real Madrid Matches</h2>
+                        <div class="section-divider"></div>
+
+                        {% if football_data_error %}
+                        <div class="alert alert-warning" role="alert">
+                            <strong>Football data unavailable.</strong> {{ football_data_error }}
+                        </div>
+                        {% endif %}
+
+                        <!-- LIVE MATCHES -->
+                        {% if live_matches %}
+                        <h5 class="mb-3 text-danger"><i class="fas fa-circle text-danger me-1 blink" style="font-size: 0.6rem;"></i> LIVE NOW</h5>
+                        {% for match in live_matches %}
+                            <div class="match-card" style="border-left: 4px solid #c62828;">
+                                <div class="match-card-header">
+                                    <span class="fw-bold text-danger">LIVE</span>
+                                    <span>{{ match.competition }}</span>
+                                </div>
+                                <div class="match-card-body">
+                                    <div class="d-flex align-items-center">
+                                        <div class="match-team">
+                                            <img src="{{ match.home_logo }}" alt="{{ match.home_team }}">
+                                            <div class="match-team-name">{{ match.home_team }}</div>
+                                        </div>
+                                        <div class="match-score">
+                                            <div class="match-score-number text-danger">{{ match.home_score|default_if_none:'0' }} - {{ match.away_score|default_if_none:'0' }}</div>
+                                            <span class="match-status-badge badge-live"><i class="fas fa-circle me-1" style="font-size: 0.4rem;"></i>LIVE</span>
+                                        </div>
+                                        <div class="match-team">
+                                            <img src="{{ match.away_logo }}" alt="{{ match.away_team }}">
+                                            <div class="match-team-name">{{ match.away_team }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                        <hr class="my-4">
+                        {% endif %}
+
+                        <!-- UPCOMING MATCHES -->
+                        <h5 class="mb-3 d-flex align-items-center">
+                            <i class="fas fa-calendar-alt me-2" style="color: var(--primary-vivid);"></i>
+                            Upcoming Matches
+                        </h5>
+                        {% if upcoming_matches %}
+                            {% for match in upcoming_matches %}
+                                <div class="upcoming-card">
+                                    <div class="match-card-header">
+                                        {% if match.competition_emblem %}
+                                        <img src="{{ match.competition_emblem }}" alt="{{ match.competition }}">
+                                        {% endif %}
+                                        <span class="fw-semibold">{{ match.competition }}</span>
+                                        <span class="mx-1">·</span>
+                                        <span>{{ match.date|slice:":10" }}</span>
+                                        {% if match.matchday %}
+                                        <span class="mx-1">·</span>
+                                        <span>Matchday {{ match.matchday }}</span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="match-card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="match-team">
+                                                <img src="{{ match.home_logo }}" alt="{{ match.home_team }}">
+                                                <div class="match-team-name">{{ match.home_team }}</div>
+                                            </div>
+                                            <div class="match-score">
+                                                <span class="match-status-badge badge-scheduled">
+                                                    <i class="fas fa-clock me-1"></i>{{ match.date|slice:"11:16" }} UTC
+                                                </span>
+                                            </div>
+                                            <div class="match-team">
+                                                <img src="{{ match.away_logo }}" alt="{{ match.away_team }}">
+                                                <div class="match-team-name">{{ match.away_team }}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-muted fst-italic"><i class="fas fa-info-circle me-1"></i>No upcoming matches scheduled.</p>
+                        {% endif %}
+
+                        <!-- RECENT RESULTS -->
+                        <h5 class="mb-3 mt-4 d-flex align-items-center">
+                            <i class="fas fa-clipboard-list me-2" style="color: var(--primary-vivid);"></i>
+                            Recent Results
+                        </h5>
+                        {% if recent_matches %}
+                            {% for match in recent_matches %}
+                                <div class="match-card position-relative" style="cursor: pointer;" data-bs-toggle="collapse" data-bs-target="#detail{{ forloop.counter }}">
+                                    <div class="match-result-indicator {% if match.result == 'W' %}result-win{% elif match.result == 'L' %}result-loss{% else %}result-draw{% endif %}"></div>
+                                    <div class="match-card-header">
+                                        {% if match.competition_emblem %}
+                                        <img src="{{ match.competition_emblem }}" alt="{{ match.competition }}">
+                                        {% endif %}
+                                        <span class="fw-semibold">{{ match.competition }}</span>
+                                        <span class="mx-1">·</span>
+                                        <span>{{ match.date|slice:":10" }}</span>
+                                        {% if match.matchday %}
+                                        <span class="mx-1">·</span>
+                                        <span>Matchday {{ match.matchday }}</span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="match-card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="match-team">
+                                                <img src="{{ match.home_logo }}" alt="{{ match.home_team }}">
+                                                <div class="match-team-name">{{ match.home_team }}</div>
+                                            </div>
+                                            <div class="match-score">
+                                                <div class="match-score-number">{{ match.home_score|default_if_none:'-' }} - {{ match.away_score|default_if_none:'-' }}</div>
+                                                <span class="match-status-badge badge-ft">FT</span>
+                                                <div class="expand-toggle"><i class="fas fa-chevron-down"></i> Details</div>
+                                            </div>
+                                            <div class="match-team">
+                                                <img src="{{ match.away_logo }}" alt="{{ match.away_team }}">
+                                                <div class="match-team-name">{{ match.away_team }}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Expanded Detail Panel -->
+                                    <div id="detail{{ forloop.counter }}" class="collapse">
+                                        <div class="match-detail-panel">
+                                            <div class="text-center mb-3">
+                                                <span class="fw-bold text-uppercase" style="font-size: 0.7rem; letter-spacing: 1px; color: var(--text-muted);">Match Details</span>
+                                            </div>
+
+                                            <div class="match-detail-row">
+                                                <div class="match-detail-label">
+                                                    <i class="fas fa-futbol"></i> Half-Time
+                                                </div>
+                                                <div class="match-detail-scores">
+                                                    <span>{{ match.half_home|default_if_none:'-' }}</span>
+                                                    <span style="color: var(--text-muted);">-</span>
+                                                    <span>{{ match.half_away|default_if_none:'-' }}</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="match-detail-row">
+                                                <div class="match-detail-label">
+                                                    <i class="fas fa-trophy"></i> Full-Time
+                                                </div>
+                                                <div class="match-detail-scores">
+                                                    <span>{{ match.home_score|default_if_none:'-' }}</span>
+                                                    <span style="color: var(--text-muted);">-</span>
+                                                    <span>{{ match.away_score|default_if_none:'-' }}</span>
+                                                </div>
+                                            </div>
+
+                                            {% if match.duration and match.duration != 'REGULAR' %}
+                                            <div class="match-detail-row">
+                                                <div class="match-detail-label">
+                                                    <i class="fas fa-hourglass-half"></i> Duration
+                                                </div>
+                                                <div class="match-detail-value">{{ match.duration }}</div>
+                                            </div>
+                                            {% endif %}
+
+                                            {% if match.referee %}
+                                            <div class="match-detail-row">
+                                                <div class="match-detail-label">
+                                                    <i class="fas fa-user-tie"></i> Referee
+                                                </div>
+                                                <div class="match-detail-value">{{ match.referee }}</div>
+                                            </div>
+                                            {% endif %}
+
+                                            {% if match.matchday %}
+                                            <div class="match-detail-row">
+                                                <div class="match-detail-label">
+                                                    <i class="fas fa-calendar-day"></i> Matchday
+                                                </div>
+                                                <div class="match-detail-value">{{ match.matchday }}</div>
+                                            </div>
+                                            {% endif %}
+
+                                            {% if match.stage %}
+                                            <div class="match-detail-row">
+                                                <div class="match-detail-label">
+                                                    <i class="fas fa-layer-group"></i> Stage
+                                                </div>
+                                                <div class="match-detail-value">{{ match.stage|cut:"_" }}</div>
+                                            </div>
+                                            {% endif %}
+
+                                            <div class="match-detail-row">
+                                                <div class="match-detail-label">
+                                                    <i class="fas fa-flag-checkered"></i> Result
+                                                </div>
+                                                <div class="match-detail-value">
+                                                    {% if match.result == 'W' %}
+                                                        <span class="badge" style="background: #2e7d32; font-size: 0.75rem;">WIN</span>
+                                                    {% elif match.result == 'L' %}
+                                                        <span class="badge" style="background: #c62828; font-size: 0.75rem;">LOSS</span>
+                                                    {% else %}
+                                                        <span class="badge" style="background: #f57c00; font-size: 0.75rem;">DRAW</span>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-muted fst-italic"><i class="fas fa-info-circle me-1"></i>No recent results found.</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- SIDEBAR -->
+                <div class="col-lg-4">
+                    <!-- Quick Actions -->
+                    <div class="card sidebar-card mb-4 animate-in" style="animation-delay: 0.15s;">
+                        <div class="card-header">
+                            <h3><i class="fas fa-bolt me-1"></i> Quick Actions</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <a href="{% url 'index' %}" class="btn btn-primary"><i class="fas fa-home me-2"></i>Go Home</a>
+                                <a href="{% url 'players' %}" class="btn btn-outline-primary"><i class="fas fa-user me-2"></i>View Legends</a>
+                                <a href="{% url 'trophies' %}" class="btn btn-outline-primary"><i class="fas fa-trophy me-2"></i>Explore Trophies</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Madridista Note -->
+                    <div class="card sidebar-card mb-4 animate-in" style="animation-delay: 0.2s;">
+                        <div class="card-header">
+                            <h3><i class="fas fa-star me-1"></i> Madridista Note</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="mb-0" style="font-size: 0.9rem;">Hala Madrid y Nada Mas! Your account is active and ready.</p>
+                        </div>
+                    </div>
+
+                    <!-- La Liga Standings -->
+                    {% if standings %}
+                    <div class="card sidebar-card mb-4 animate-in" style="animation-delay: 0.25s;">
+                        <div class="card-header">
+                            <h3><i class="fas fa-list-ol me-1"></i> La Liga Standings</h3>
+                        </div>
+                        <div class="card-body p-0" style="overflow-x: auto;">
+                            <table class="standings-table">
+                                <thead>
+                                    <tr>
+                                        <th style="padding-left: 1rem;">#</th>
+                                        <th>Team</th>
+                                        <th class="text-center">P</th>
+                                        <th class="text-center">W</th>
+                                        <th class="text-center">D</th>
+                                        <th class="text-center">L</th>
+                                        <th class="text-center">GD</th>
+                                        <th class="text-center" style="padding-right: 1rem;">Pts</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for row in standings %}
+                                    <tr class="{% if row.team_id == 86 %}standings-highlight{% endif %}">
+                                        <td style="padding-left: 1rem; font-weight: 700;">{{ row.position }}</td>
+                                        <td>
+                                            <div class="team-row">
+                                                <img src="{{ row.team_crest }}" alt="{{ row.team }}">
+                                                <span>{{ row.team }}</span>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">{{ row.played }}</td>
+                                        <td class="text-center">{{ row.won }}</td>
+                                        <td class="text-center">{{ row.draw }}</td>
+                                        <td class="text-center">{{ row.lost }}</td>
+                                        <td class="text-center{% if row.gd > 0 %} text-success{% elif row.gd < 0 %} text-danger{% endif %}">{% if row.gd > 0 %}+{% endif %}{{ row.gd }}</td>
+                                        <td class="text-center fw-bold" style="padding-right: 1rem;">{{ row.points }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Top Scorers -->
+                    {% if top_scorers %}
+                    <div class="card sidebar-card shadow-sm border-0 animate-in" style="animation-delay: 0.3s;">
+                        <div class="card-header">
+                            <h3><i class="fas fa-futbol me-1"></i> La Liga Top Scorers</h3>
+                        </div>
+                        <div class="list-group list-group-flush">
+                            {% for player in top_scorers %}
+                                <div class="scorer-item d-flex align-items-center">
+                                    <div class="scorer-rank me-3">{{ forloop.counter }}</div>
+                                    <img src="{{ player.team_logo }}" alt="{{ player.team }}" class="rounded-circle me-3 border" width="40" height="40" style="object-fit: contain; background: #f8f9fd; padding: 3px;">
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-0 fw-bold" style="font-size: 0.85rem;">{{ player.name }}</h6>
+                                        <small class="text-muted d-flex align-items-center mt-1" style="font-size: 0.75rem;">
+                                            <img src="{{ player.team_logo }}" alt="{{ player.team }}" width="14" height="14" class="me-1" style="object-fit: contain;">
+                                            {{ player.team }}
+                                            {% if player.played %}
+                                            <span class="ms-2">· {{ player.played }} apps</span>
+                                            {% endif %}
+                                        </small>
+                                    </div>
+                                    <div class="ms-3 text-center">
+                                        <h4 class="mb-0 fw-bold" style="color: var(--primary-vivid); font-size: 1.3rem;">{{ player.goals }}</h4>
+                                        <small class="text-muted" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.5px;">Goals</small>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer mt-auto py-4">
+            <div class="container text-center text-white-50">
+                <p class="mb-0" style="color: rgba(255,255,255,0.6);">Hala Madrid y Nada Mas!</p>
+                <p class="copyright">(c) 2025-2026 Real Madrid History Showcase. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
+
+
+
+
+
+

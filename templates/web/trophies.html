@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang='en'>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Trophies - Real Madrid History Showcase</title> <!-- Favicon -->
+        <link rel="shortcut icon"
+              href="{% static 'images/logo/logo.png' %}"
+              type="image/x-icon">
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+              rel="stylesheet" />
+        <!-- Font Awesome Icons -->
+        <link rel="stylesheet"
+              href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
+              rel="stylesheet">
+        <!-- Custom CSS -->
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+    </head>
+    <body>
+        <!-- Navigation Bar -->
+        <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="{% url 'index' %}">
+                    <img src="{% static 'images/logo/logo.png' %}"
+                         alt="Real Madrid Logo"
+                         height="50"
+                         class="logo-glow" />
+                    <span class="brand-text ms-2">REAL MADRID</span> </a>
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'index' %}"><i class="fas fa-home"></i> Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="{% url 'trophies' %}"><i class="fas fa-trophy"></i> Trophies</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'players' %}"><i class="fas fa-user"></i> Legendary Players</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'gallery' %}"><i class="fas fa-images"></i> Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'about' %}"><i class="fas fa-info-circle"></i> About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'contact' %}"><i class="fas fa-envelope"></i> Contact</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle"
+                               href="#"
+                               role="button"
+                               data-bs-toggle="dropdown"> <i class="fas fa-user-circle"></i> Account </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                {% if request.user.is_authenticated %}
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'dashboard' %}">Dashboard</a>
+                                    </li>
+                                    <li>
+                                        <span class="dropdown-item-text text-muted">{{ request.user.username }}</span>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'logout' %}">Logout</a>
+                                    </li>
+                                {% else %}
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'login' %}">Login</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'register' %}">Register</a>
+                                    </li>
+                                {% endif %}
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- Trophy Cabinet Header -->
+        <header class="page-header py-5"
+                style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('{% static 'images/trophy/champions-league-trophy.jpg' %}')">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <h1 class="text-white mb-3">Trophy Cabinet</h1>
+                        <p class="lead text-white-50">Explore Real Madrid's illustrious collection of trophies and championships</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Trophy Statistics -->
+        <section class="py-4 bg-light">
+            <div class="container">
+                <div class="row text-center">
+                    <div class="col-md-3 col-6 mb-3">
+                        <div class="trophy-stat">
+                            <i class="fas fa-trophy text-gold fa-3x mb-2"></i>
+                            <h2 class="mb-0 counter">15</h2>
+                            <p class="text-muted">Champions League</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                        <div class="trophy-stat">
+                            <i class="fas fa-medal text-gold fa-3x mb-2"></i>
+                            <h2 class="mb-0 counter">36</h2>
+                            <p class="text-muted">La Liga Titles</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                        <div class="trophy-stat">
+                            <i class="fas fa-award text-gold fa-3x mb-2"></i>
+                            <h2 class="mb-0 counter">20</h2>
+                            <p class="text-muted">Copa del Rey</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                        <div class="trophy-stat">
+                            <i class="fas fa-globe text-gold fa-3x mb-2"></i>
+                            <h2 class="mb-0 counter">5</h2>
+                            <p class="text-muted">FIFA Club World Cup</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Trophy Categories -->
+        <main class="container my-5">
+            <!-- European Trophies -->
+            <section class="mb-5">
+                <h2 class="section-heading text-center">European Glory</h2>
+                <div class="section-divider mx-auto mb-4"></div>
+                <div class="row g-4 mb-5">
+                    <!-- Champions League -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="content-card h-100">
+                            <div class="row align-items-center">
+                                <div class="col-md-5 mb-3 mb-md-0 text-center">
+                                    <img src="{% static 'images/trophy/champions-league-trophy.jpg' %}"
+                                         class="img-fluid rounded shadow"
+                                         alt="Champions League Trophy"
+                                         style="height: 250px;
+                                                width: 100%;
+                                                object-fit: cover;
+                                                object-position: center">
+                                </div>
+                                <div class="col-md-7">
+                                    <h3 class="card-title">UEFA Champions League</h3>
+                                    <div class="trophy-count">
+                                        <span class="badge bg-primary">15 Titles</span>
+                                    </div>
+                                    <p class="text-muted">Most successful club in European Cup/Champions League history</p>
+                                    <p>
+                                        Seasons: 1955-56, 1956-57, 1957-58, 1958-59, 1959-60, 1965-66, 1997-98, 1999-2000, 2001-02, 2013-14, 2015-16, 2016-17, 2017-18, 2021-22, 2023-24
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- UEFA Europa League -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="content-card h-100">
+                            <div class="row align-items-center">
+                                <div class="col-md-5 mb-3 mb-md-0 text-center">
+                                    <img src="{% static 'images/trophy/europa-league.jpg' %}"
+                                         class="img-fluid rounded shadow"
+                                         alt="UEFA Europa League"
+                                         style="height: 250px;
+                                                width: 100%;
+                                                object-fit: cover;
+                                                object-position: center">
+                                </div>
+                                <div class="col-md-7">
+                                    <h3 class="card-title">UEFA Europa League</h3>
+                                    <div class="trophy-count">
+                                        <span class="badge bg-primary">2 Titles</span>
+                                    </div>
+                                    <p class="text-muted">Formerly known as the UEFA Cup</p>
+                                    <p>Seasons: 1984-85, 1985-86</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- UEFA Super Cup -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="content-card h-100">
+                            <div class="row align-items-center">
+                                <div class="col-md-5 mb-3 mb-md-0 text-center">
+                                    <img src="{% static 'images/trophy/uefa-super-cup.jpg' %}"
+                                         class="img-fluid rounded shadow"
+                                         alt="UEFA Super Cup"
+                                         style="height: 250px;
+                                                width: 100%;
+                                                object-fit: cover;
+                                                object-position: center">
+                                </div>
+                                <div class="col-md-7">
+                                    <h3 class="card-title">UEFA Super Cup</h3>
+                                    <div class="trophy-count">
+                                        <span class="badge bg-primary">6 Titles</span>
+                                    </div>
+                                    <p class="text-muted">Annual match between Champions League and Europa League winners</p>
+                                    <p>Years: 2002, 2014, 2016, 2017, 2022, 2024</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Other European Cups -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="content-card h-100">
+                            <div class="row align-items-center">
+                                <div class="col-md-5 mb-3 mb-md-0 text-center">
+                                    <img src="{% static 'images/trophy/latin-cup.jpg' %}"
+                                         class="img-fluid rounded shadow"
+                                         alt="Latin Cup"
+                                         style="height: 250px;
+                                                width: 100%;
+                                                object-fit: cover;
+                                                object-position: center">
+                                </div>
+                                <div class="col-md-7">
+                                    <h3 class="card-title">Latin Cup</h3>
+                                    <div class="trophy-count">
+                                        <span class="badge bg-primary">2 Titles</span>
+                                    </div>
+                                    <p class="text-muted">Historical tournament between the champions of France, Italy, Portugal, and Spain</p>
+                                    <p>Years: 1955, 1957</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Domestic Trophies -->
+                <h2 class="section-heading text-center mt-5">Domestic Success</h2>
+                <div class="section-divider mx-auto mb-4"></div>
+                <div class="row g-4 mb-5">
+                    <!-- La Liga -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="content-card h-100">
+                            <div class="row align-items-center">
+                                <div class="col-md-5 mb-3 mb-md-0 text-center">
+                                    <img src="{% static 'images/trophy/la-liga-trophy.jpg' %}"
+                                         class="img-fluid rounded shadow"
+                                         alt="La Liga Trophy"
+                                         style="height: 350px;
+                                                width: 100%;
+                                                object-fit: cover;
+                                                object-position: center">
+                                </div>
+                                <div class="col-md-7">
+                                    <h3 class="card-title">La Liga</h3>
+                                    <div class="trophy-count">
+                                        <span class="badge bg-primary">36 Titles</span>
+                                    </div>
+                                    <p class="text-muted">Spanish top-flight league championship</p>
+                                    <p>Recent seasons: 2023-24, 2021-22, 2019-20, 2016-17</p>
+                                    <p>
+                                        Total seasons: 1931-32, 1932-33, 1953-54, 1954-55, 1956-57, 1957-58, 1960-61, 1961-62, 1962-63, 1963-64, 1964-65, 1966-67, 1967-68, 1968-69, 1971-72, 1974-75, 1975-76, 1977-78, 1978-79, 1979-80, 1985-86, 1986-87, 1987-88, 1988-89, 1989-90, 1994-95, 1996-97, 2000-01, 2002-03, 2006-07, 2007-08, 2011-12, 2016-17, 2019-20, 2021-22, 2023-24
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Copa del Rey -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="content-card h-100">
+                            <div class="row align-items-center">
+                                <div class="col-md-5 mb-3 mb-md-0 text-center">
+                                    <img src="{% static 'images/trophy/copa-del-rey.jpg' %}"
+                                         class="img-fluid rounded shadow"
+                                         alt="Copa del Rey Trophy"
+                                         style="height: 250px;
+                                                width: 100%;
+                                                object-fit: cover;
+                                                object-position: center">
+                                </div>
+                                <div class="col-md-7">
+                                    <h3 class="card-title">Copa del Rey</h3>
+                                    <div class="trophy-count">
+                                        <span class="badge bg-primary">20 Titles</span>
+                                    </div>
+                                    <p class="text-muted">Spanish domestic cup competition</p>
+                                    <p>Recent seasons: 2022-23, 2013-14, 2010-11</p>
+                                    <p>
+                                        Years: 1905, 1906, 1907, 1908, 1917, 1934, 1936, 1946, 1947, 1961-62, 1969-70, 1973-74, 1974-75, 1979-80, 1981-82, 1988-89, 1992-93, 2010-11, 2013-14, 2022-23
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Supercopa de Espana -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="content-card h-100">
+                            <div class="row align-items-center">
+                                <div class="col-md-5 mb-3 mb-md-0 text-center">
+                                    <img src="{% static 'images/trophy/supercopa.jpg' %}"
+                                         class="img-fluid rounded shadow"
+                                         alt="Supercopa de Espana"
+                                         style="height: 250px;
+                                                width: 100%;
+                                                object-fit: cover;
+                                                object-position: center">
+                                </div>
+                                <div class="col-md-7">
+                                    <h3 class="card-title">Supercopa de Espana</h3>
+                                    <div class="trophy-count">
+                                        <span class="badge bg-primary">13 Titles</span>
+                                    </div>
+                                    <p class="text-muted">Spanish Super Cup between La Liga and Copa del Rey winners</p>
+                                    <p>Years: 1988, 1989, 1990, 1993, 1997, 2001, 2003, 2008, 2012, 2017, 2020, 2022, 2024</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Worldwide Trophies -->
+                <h2 class="section-heading text-center mt-5">Worldwide Glory</h2>
+                <div class="section-divider mx-auto mb-4"></div>
+                <div class="row g-4">
+                    <!-- FIFA Club World Cup -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="content-card h-100">
+                            <div class="row align-items-center">
+                                <div class="col-md-5 mb-3 mb-md-0 text-center">
+                                    <img src="{% static 'images/trophy/club-world-cup.jpg' %}"
+                                         class="img-fluid rounded shadow"
+                                         alt="FIFA Club World Cup"
+                                         style="height: 250px;
+                                                width: 100%;
+                                                object-fit: cover;
+                                                object-position: center">
+                                </div>
+                                <div class="col-md-7">
+                                    <h3 class="card-title">FIFA Club World Cup</h3>
+                                    <div class="trophy-count">
+                                        <span class="badge bg-primary">5 Titles</span>
+                                    </div>
+                                    <p class="text-muted">Global tournament between continental champions</p>
+                                    <p>Years: 2014, 2016, 2017, 2018, 2022</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Intercontinental Cup -->
+                    <div class="col-lg-6 mb-4">
+                        <div class="content-card h-100">
+                            <div class="row align-items-center">
+                                <div class="col-md-5 mb-3 mb-md-0 text-center">
+                                    <img src="{% static 'images/trophy/intercontinental-cup.jpg' %}"
+                                         class="img-fluid rounded shadow"
+                                         alt="Intercontinental Cup"
+                                         style="height: 250px;
+                                                width: 100%;
+                                                object-fit: cover;
+                                                object-position: center">
+                                </div>
+                                <div class="col-md-7">
+                                    <h3 class="card-title">Intercontinental Cups</h3>
+                                    <div class="trophy-count">
+                                        <span class="badge bg-primary">Intercontinental Cup: 3 Titles</span> <span class="badge bg-primary mt-1">FIFA Intercontinental Cup: 1 Title</span>
+                                    </div>
+                                    <p class="text-muted">Historical matches between European and South American champions</p>
+                                    <p>Intercontinental Cup: 1960, 1998, 2002</p>
+                                    <p>FIFA Intercontinental Cup: 2024</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Trophy Timeline -->
+            <section class="py-5">
+                <h2 class="section-heading text-center">Major Trophy Timeline</h2>
+                <div class="section-divider mx-auto mb-5"></div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-badge">1902</div>
+                        <div class="timeline-content">
+                            <h4>Club Founded</h4>
+                            <p>Real Madrid Club de Futbol established</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-badge">1905-1908</div>
+                        <div class="timeline-content">
+                            <h4>First Trophies</h4>
+                            <p>First four Copa del Rey titles</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-badge">1931-1933</div>
+                        <div class="timeline-content">
+                            <h4>First League Titles</h4>
+                            <p>First two La Liga championships</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-badge">1955-1960</div>
+                        <div class="timeline-content">
+                            <h4>European Dominance</h4>
+                            <p>5 consecutive European Cups</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-badge">1998</div>
+                        <div class="timeline-content">
+                            <h4>Return to Glory</h4>
+                            <p>7th European Cup/Champions League after 32-year wait</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-badge">2014-2018</div>
+                        <div class="timeline-content">
+                            <h4>Modern Dynasty</h4>
+                            <p>4 Champions League titles in 5 years</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-badge">2022-2024</div>
+                        <div class="timeline-content">
+                            <h4>Continued Success</h4>
+                            <p>14th and 15th Champions League titles, 36th La Liga</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- Footer -->
+        <footer class="footer mt-auto py-4">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <h5 class="text-white mb-3">About Real Madrid</h5>
+                        <p class="text-white-50">
+                            The most successful club in European football history, with a legacy of excellence and sporting achievement.
+                        </p>
+                    </div>
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <h5 class="text-white mb-3">Quick Links</h5>
+                        <ul class="list-unstyled footer-links">
+                            <li>
+                                <a href="{% url 'index' %}">Home</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'trophies' %}">Trophies</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'players' %}">Legendary Players</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'gallery' %}">Gallery</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'about' %}">About</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'contact' %}">Contact</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h5 class="text-white mb-3">Connect With Us</h5>
+                        <div class="social-links mb-3">
+                            <a href="https://www.facebook.com/RealMadrid"
+                               class="social-icon"
+                               target="_blank"
+                               rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a> <a href="https://twitter.com/realmadrid"
+    class="social-icon"
+    target="_blank"
+    rel="noopener noreferrer"><i class="fab fa-twitter"></i></a> <a href="https://www.instagram.com/realmadrid"
+    class="social-icon"
+    target="_blank"
+    rel="noopener noreferrer"><i class="fab fa-instagram"></i></a> <a href="https://www.youtube.com/realmadrid"
+    class="social-icon"
+    target="_blank"
+    rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+                        </div>
+                        <p class="text-white-50 mb-0">Subscribe to our newsletter:</p>
+                        <div class="input-group mt-2">
+                            <input type="email" class="form-control" placeholder="Email Address">
+                            <button class="btn btn-primary" type="button">Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+                <hr class="footer-divider">
+                <div class="text-center text-white-50">
+                    <p class="mb-0">Hala Madrid y Nada Mas!</p>
+                    <p class="copyright">(c) 2025-2026 Real Madrid History Showcase. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+        <!-- Bootstrap JS --> <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script> <!-- Custom JS --> <script src="{% static 'js/main.js' %}"></script>
+    </body>
+</html>
+

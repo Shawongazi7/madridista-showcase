@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang='en'>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Real Madrid History Showcase</title> <!-- Favicon -->
+        <link rel="shortcut icon"
+              href="{% static 'images/logo/logo.png' %}"
+              type="image/x-icon">
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+              rel="stylesheet" />
+        <!-- Font Awesome Icons -->
+        <link rel="stylesheet"
+              href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
+              rel="stylesheet">
+        <!-- Custom CSS -->
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+    </head>
+    <body>
+        <!-- Navigation Bar -->
+        <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="{% url 'index' %}">
+                    <img src="{% static 'images/logo/logo.png' %}"
+                         alt="Real Madrid Logo"
+                         height="50"
+                         class="logo-glow" />
+                    <span class="brand-text ms-2">REAL MADRID</span> </a>
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="{% url 'index' %}"><i class="fas fa-home"></i> Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'trophies' %}"><i class="fas fa-trophy"></i> Trophies</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'players' %}"><i class="fas fa-user"></i> Legendary Players</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'gallery' %}"><i class="fas fa-images"></i> Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'about' %}"><i class="fas fa-info-circle"></i> About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'contact' %}"><i class="fas fa-envelope"></i> Contact</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle"
+                               href="#"
+                               role="button"
+                               data-bs-toggle="dropdown"> <i class="fas fa-user-circle"></i> Account </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                {% if request.user.is_authenticated %}
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'dashboard' %}">Dashboard</a>
+                                    </li>
+                                    <li>
+                                        <span class="dropdown-item-text text-muted">Signed in as {{ request.user.username }}</span>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'logout' %}">Logout</a>
+                                    </li>
+                                {% else %}
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'login' %}">Login</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'register' %}">Register</a>
+                                    </li>
+                                {% endif %}
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- Header Banner -->
+        <header class="hero-section"
+                style="background-image: url('{% static 'images/stadium/bernabeu.jpg' %}')">
+            <div class="hero-overlay"></div>
+            <div class="container position-relative">
+                <h1 class="text-center text-white text-shadow">Welcome to the Glorious History of Real Madrid</h1>
+                <p class="text-center text-white lead mb-4 text-shadow">
+                    Experience the legacy of the most successful football club in Europe
+                </p>
+                <div class="text-center mt-4">
+                    <a href="{% url 'trophies' %}" class="btn btn-primary btn-lg me-3"><i class="fas fa-trophy"></i> View Trophies</a> <a href="{% url 'players' %}" class="btn btn-outline-light btn-lg"><i class="fas fa-users"></i> Meet the Legends</a>
+                </div>
+            </div>
+        </header>
+        {% if messages %}
+            <section class="container mt-4">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags|default:'info' }}" role="alert">{{ message }}</div>
+                {% endfor %}
+            </section>
+        {% endif %}
+        <!-- Main Content -->
+        <main class="container my-5">
+            <div class="row">
+                <!-- Main Content Area -->
+                <div class="col-lg-8">
+                    <section class="mb-5 content-card">
+                        <h2 class="section-heading">Club History</h2>
+                        <div class="section-divider"></div>
+                        <p>
+                            Real Madrid Club de Futbol founded in 1902, is one of the most successful and prestigious football clubs in the world. With a rich history spanning over a century, Real Madrid has become synonymous with excellence, winning numerous domestic and international titles.
+                        </p>
+                        <p>
+                            The club's golden era began in the 1950s when they won five consecutive European Cups, establishing themselves as a dominant force in international football. Legends like Alfredo Di Stefano Ferenc Puskas and Francisco Gento helped define this era of unprecedented success.
+                        </p>
+                    </section>
+                    <!-- Carousel -->
+                    <div id="heroCarousel"
+                         class="carousel slide mb-5 carousel-fade shadow"
+                         data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            <button type="button"
+                                    data-bs-target="#heroCarousel"
+                                    data-bs-slide-to="0"
+                                    class="active"></button>
+                            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+                        </div>
+                        <div class="carousel-inner rounded">
+                            <div class="carousel-item active">
+                                <img src="{% static 'images/trophy/champions-league-trophy.jpg' %}"
+                                     class="d-block w-100"
+                                     alt="Champions League Trophy" />
+                                <div class="carousel-caption">
+                                    <h3>European Glory</h3>
+                                    <p>15 UEFA Champions League titles - More than any other club</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="{% static 'images/stadium/bernabeu.jpg' %}"
+                                     class="d-block w-100"
+                                     alt="Santiago Bernabeu Stadium" />
+                                <div class="carousel-caption">
+                                    <h3>Santiago Bernabeu Stadium</h3>
+                                    <p>The iconic home of Real Madrid since 1947</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="{% static 'images/player/legends.jpg' %}"
+                                     class="d-block w-100"
+                                     alt="Real Madrid Legends" />
+                                <div class="carousel-caption">
+                                    <h3>Club Legends</h3>
+                                    <p>Home to some of football's greatest players</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev"
+                                type="button"
+                                data-bs-target="#heroCarousel"
+                                data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+                        <button class="carousel-control-next"
+                                type="button"
+                                data-bs-target="#heroCarousel"
+                                data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+                    </div>
+                    <!-- Featured Section -->
+                    <section class="mb-5 content-card">
+                        <h2 class="section-heading">Santiago Bernabeu Stadium</h2>
+                        <div class="section-divider"></div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <img src="{% static 'images/stadium/bernabeu-interior.jpg' %}"
+                                     alt="Santiago Bernabeu Interior"
+                                     class="img-fluid rounded mb-3">
+                            </div>
+                            <div class="col-md-6">
+                                <p>
+                                    Named after the club's legendary president, Santiago Bernabeu Stadium has been Real Madrid's home since 1947. This iconic venue has hosted numerous historic matches, including several European Cup/Champions League finals.
+                                </p>
+                                <p>
+                                    Recently renovated, the stadium has a capacity of over 81,000 spectators and is renowned for its electrifying atmosphere, especially during big matches and El Clasico encounters with FC Barcelona.
+                                </p>
+                                <a href="{% url 'about' %}" class="btn btn-outline-primary">Learn More</a>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <!-- Sidebar -->
+                <div class="col-lg-4">
+                    <aside class="sidebar">
+                        <div class="card mb-4 sidebar-card">
+                            <div class="card-header">
+                                <h3>
+                                    <i class="fas fa-info-circle"></i> Quick Facts
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span><i class="fas fa-trophy text-gold"></i> Champions League Titles</span> <span class="badge bg-primary rounded-pill">15</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span><i class="fas fa-award text-gold"></i> La Liga Titles</span> <span class="badge bg-primary rounded-pill">36</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span><i class="fas fa-calendar-alt"></i> Founded</span> <span>March 6, 1902</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span><i class="fas fa-map-marker-alt"></i> Stadium</span> <span>Santiago Bernabeu</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span><i class="fas fa-shirt"></i> Club Colors</span> <span>White</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- Latest News Section -->
+                        <div class="card mb-4 sidebar-card">
+                            <div class="card-header">
+                                <h3>
+                                    <i class="fas fa-newspaper"></i> Latest News
+                                </h3>
+                            </div>
+                            <div class="card-body p-0">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item">
+                                        <h5 class="mb-1">Stadium Renovation Update</h5>
+                                        <p class="small text-muted mb-2">April 28, 2025</p>
+                                        <p class="mb-1">Latest updates on the Santiago Bernabeu renovation project.</p>
+                                        <a href="#" class="btn btn-sm btn-link p-0">Read More</a>
+                                    </li>
+                                    <li class="list-group-item">
+                                        <h5 class="mb-1">Champions League Draw</h5>
+                                        <p class="small text-muted mb-2">April 15, 2025</p>
+                                        <p class="mb-1">Real Madrid to face Bayern Munich in the semifinals.</p>
+                                        <a href="#" class="btn btn-sm btn-link p-0">Read More</a>
+                                    </li>
+                                    <li class="list-group-item">
+                                        <h5 class="mb-1">Club Museum Updates</h5>
+                                        <p class="small text-muted mb-2">April 10, 2025</p>
+                                        <p class="mb-1">New interactive exhibits coming to the Real Madrid museum.</p>
+                                        <a href="#" class="btn btn-sm btn-link p-0">Read More</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </main>
+        <footer class="footer mt-auto py-4">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <h5 class="text-white mb-3">About Real Madrid</h5>
+                        <p class="text-white-50">
+                            The most successful club in European football history, with a legacy of excellence and sporting achievement.
+                        </p>
+                    </div>
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <h5 class="text-white mb-3">Quick Links</h5>
+                        <ul class="list-unstyled footer-links">
+                            <li>
+                                <a href="{% url 'index' %}">Home</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'trophies' %}">Trophies</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'players' %}">Legendary Players</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'gallery' %}">Gallery</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'about' %}">About</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'contact' %}">Contact</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h5 class="text-white mb-3">Connect With Us</h5>
+                        <div class="social-links mb-3">
+                            <a href="https://www.facebook.com/RealMadrid"
+                               class="social-icon"
+                               target="_blank"
+                               rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a> <a href="https://twitter.com/realmadrid"
+    class="social-icon"
+    target="_blank"
+    rel="noopener noreferrer"><i class="fab fa-twitter"></i></a> <a href="https://www.instagram.com/realmadrid"
+    class="social-icon"
+    target="_blank"
+    rel="noopener noreferrer"><i class="fab fa-instagram"></i></a> <a href="https://www.youtube.com/realmadrid"
+    class="social-icon"
+    target="_blank"
+    rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+                        </div>
+                        <p class="text-white-50 mb-0">Subscribe to our newsletter:</p>
+                        <div class="input-group mt-2">
+                            <input type="email" class="form-control" placeholder="Email Address">
+                            <button class="btn btn-primary" type="button">Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+                <hr class="footer-divider">
+                <div class="text-center text-white-50">
+                    <p class="mb-0">Hala Madrid y Nada Mas!</p>
+                    <p class="copyright">(c) 2025-2026 Real Madrid History Showcase. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+        <!-- Bootstrap JS --> <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script> <!-- Custom JS --> <script src="{% static 'js/main.js' %}"></script>
+    </body>
+</html>
+

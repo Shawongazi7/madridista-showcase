@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang='en'>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Legendary Players - Real Madrid History Showcase</title> <!-- Favicon -->
+        <link rel="shortcut icon"
+              href="{% static 'images/logo/logo.png' %}"
+              type="image/x-icon">
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+              rel="stylesheet" />
+        <!-- Font Awesome Icons -->
+        <link rel="stylesheet"
+              href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
+              rel="stylesheet">
+        <!-- Custom CSS -->
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+    </head>
+    <body>
+        <!-- Navigation Bar -->
+        <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="{% url 'index' %}">
+                    <img src="{% static 'images/logo/logo.png' %}"
+                         alt="Real Madrid Logo"
+                         height="50"
+                         class="logo-glow" />
+                    <span class="brand-text ms-2">REAL MADRID</span> </a>
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'index' %}"><i class="fas fa-home"></i> Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'trophies' %}"><i class="fas fa-trophy"></i> Trophies</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="{% url 'players' %}"><i class="fas fa-user"></i> Legendary Players</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'gallery' %}"><i class="fas fa-images"></i> Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'about' %}"><i class="fas fa-info-circle"></i> About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'contact' %}"><i class="fas fa-envelope"></i> Contact</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle"
+                               href="#"
+                               role="button"
+                               data-bs-toggle="dropdown"> <i class="fas fa-user-circle"></i> Account </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                {% if request.user.is_authenticated %}
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'dashboard' %}">Dashboard</a>
+                                    </li>
+                                    <li>
+                                        <span class="dropdown-item-text text-muted">{{ request.user.username }}</span>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'logout' %}">Logout</a>
+                                    </li>
+                                {% else %}
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'login' %}">Login</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'register' %}">Register</a>
+                                    </li>
+                                {% endif %}
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- Players Header -->
+        <header class="hero-section"
+                style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('{% static 'images/player/legends.jpg' %}');
+                       background-position: center;
+                       background-size: cover">
+            <div class="container">
+                <h1 class="text-center text-white display-4 fw-bold mb-3">Legendary Players</h1>
+                <p class="text-center lead text-white-50 mx-auto"
+                   style="max-width: 700px">The greatest players who have worn the white jersey</p>
+            </div>
+        </header>
+        <!-- Players Grid -->
+        <main class="container my-5">
+            <!-- Era Filters -->
+            <div class="mb-5">
+                <div class="text-center">
+                    <h3 class="mb-3">Filter by Era</h3>
+                    <div class="d-flex justify-content-center flex-wrap">
+                        <button class="btn btn-primary me-2 mb-2 px-4" data-filter="all">All Eras</button>
+                        <button class="btn btn-outline-primary me-2 mb-2 px-4" data-filter="classic">Classic Era</button>
+                        <button class="btn btn-outline-primary me-2 mb-2 px-4"
+                                data-filter="galacticos">Galacticos Era</button>
+                        <button class="btn btn-outline-primary me-2 mb-2 px-4" data-filter="modern">Modern Era</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Players Cards -->
+            <div class="row">
+                <!-- Alfredo Di Stefano -->
+                <div class="col-md-4 mb-4" data-era="classic">
+                    <div class="card player-card h-100 shadow-sm hover-effect">
+                        <div class="position-relative">
+                            <img src="{% static 'images/player/Alfredo Di Stefano.jpg' %}"
+                                 class="card-img-top"
+                                 alt="Alfredo Di Stefano"
+                                 style="height: 280px;
+                                        width: 100%;
+                                        object-fit: cover;
+                                        object-position: top center" />
+                            <div class="position-absolute bottom-0 start-0 bg-dark bg-opacity-75 text-white px-3 py-2">
+                                <span class="badge bg-danger">Classic Era</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Alfredo Di Stefano</h5>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted"><i class="fas fa-futbol me-1"></i> Forward</span> <span class="text-muted"><i class="fas fa-calendar-alt me-1"></i> 1953-1964</span>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-futbol me-2 text-primary"></i>
+                                        <div>
+                                            <small class="text-muted d-block">Goals</small> <strong>308</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-shirt me-2 text-primary"></i>
+                                        <div>
+                                            <small class="text-muted d-block">Appearances</small> <strong>396</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="card-text">
+                                Known as "La Saeta Rubia" (The Blonde Arrow), Di Stefano led Real Madrid to five consecutive European Cups.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Cristiano Ronaldo -->
+                <div class="col-md-4 mb-4" data-era="modern">
+                    <div class="card player-card h-100 shadow-sm hover-effect">
+                        <div class="position-relative">
+                            <img src="{% static 'images/player/ronaldo-celebration.jpg' %}"
+                                 class="card-img-top"
+                                 alt="Cristiano Ronaldo"
+                                 style="height: 280px;
+                                        width: 100%;
+                                        object-fit: cover;
+                                        object-position: center" />
+                            <div class="position-absolute bottom-0 start-0 bg-dark bg-opacity-75 text-white px-3 py-2">
+                                <span class="badge bg-info">Modern Era</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Cristiano Ronaldo</h5>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted"><i class="fas fa-futbol me-1"></i> Forward</span> <span class="text-muted"><i class="fas fa-calendar-alt me-1"></i> 2009-2018</span>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-futbol me-2 text-primary"></i>
+                                        <div>
+                                            <small class="text-muted d-block">Goals</small> <strong>450</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-shirt me-2 text-primary"></i>
+                                        <div>
+                                            <small class="text-muted d-block">Appearances</small> <strong>438</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="card-text">Real Madrid's all-time top scorer and led the club to four Champions League titles.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Zinedine Zidane -->
+                <div class="col-md-4 mb-4" data-era="galacticos">
+                    <div class="card player-card h-100 shadow-sm hover-effect">
+                        <div class="position-relative">
+                            <img src="{% static 'images/player/Zinedine Zidane.jpg' %}"
+                                 class="card-img-top"
+                                 alt="Zinedine Zidane"
+                                 style="height: 280px;
+                                        width: 100%;
+                                        object-fit: cover;
+                                        object-position: top center" />
+                            <div class="position-absolute bottom-0 start-0 bg-dark bg-opacity-75 text-white px-3 py-2">
+                                <span class="badge bg-warning text-dark">Galacticos Era</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Zinedine Zidane</h5>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted"><i class="fas fa-futbol me-1"></i> Midfielder</span> <span class="text-muted"><i class="fas fa-calendar-alt me-1"></i> 2001-2006</span>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-futbol me-2 text-primary"></i>
+                                        <div>
+                                            <small class="text-muted d-block">Goals</small> <strong>49</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-shirt me-2 text-primary"></i>
+                                        <div>
+                                            <small class="text-muted d-block">Appearances</small> <strong>227</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="card-text">
+                                Iconic midfielder who later led the club to three consecutive Champions League titles as manager.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Raul -->
+                <div class="col-md-4 mb-4" data-era="galacticos">
+                    <div class="card player-card h-100 shadow-sm hover-effect">
+                        <div class="position-relative">
+                            <img src="{% static 'images/player/Raul-Gonzalez.jpg' %}"
+                                 class="card-img-top"
+                                 alt="Raul Gonzalez"
+                                 style="height: 280px;
+                                        width: 100%;
+                                        object-fit: cover;
+                                        object-position: top center" />
+                            <div class="position-absolute bottom-0 start-0 bg-dark bg-opacity-75 text-white px-3 py-2">
+                                <span class="badge bg-warning text-dark">Galacticos Era</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Raul Gonzalez</h5>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted"><i class="fas fa-futbol me-1"></i> Forward</span> <span class="text-muted"><i class="fas fa-calendar-alt me-1"></i> 1994-2010</span>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-futbol me-2 text-primary"></i>
+                                        <div>
+                                            <small class="text-muted d-block">Goals</small> <strong>323</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-shirt me-2 text-primary"></i>
+                                        <div>
+                                            <small class="text-muted d-block">Appearances</small> <strong>741</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="card-text">Real Madrid's former all-time top scorer and captain who embodied the club's values.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Ferenc Puskas -->
+                <div class="col-md-4 mb-4" data-era="classic">
+                    <div class="card player-card h-100 shadow-sm hover-effect">
+                        <div class="position-relative">
+                            <img src="{% static 'images/player/Ferenc-Puskas.jpg' %}"
+                                 class="card-img-top"
+                                 alt="Ferenc Puskas"
+                                 style="height: 280px;
+                                        width: 100%;
+                                        object-fit: cover;
+                                        object-position: top center" />
+                            <div class="position-absolute bottom-0 start-0 bg-dark bg-opacity-75 text-white px-3 py-2">
+                                <span class="badge bg-danger">Classic Era</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Ferenc Puskas</h5>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted"><i class="fas fa-futbol me-1"></i> Forward</span> <span class="text-muted"><i class="fas fa-calendar-alt me-1"></i> 1958-1966</span>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-futbol me-2 text-primary"></i>
+                                        <div>
+                                            <small class="text-muted d-block">Goals</small> <strong>242</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-shirt me-2 text-primary"></i>
+                                        <div>
+                                            <small class="text-muted d-block">Appearances</small> <strong>262</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="card-text">Legendary Hungarian forward who formed a lethal partnership with Di Stefano.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Karim Benzema -->
+                <div class="col-md-4 mb-4" data-era="modern">
+                    <div class="card player-card h-100 shadow-sm hover-effect">
+                        <div class="position-relative">
+                            <img src="{% static 'images/player/benzema-goal.jpg' %}"
+                                 class="card-img-top"
+                                 alt="Karim Benzema"
+                                 style="height: 280px;
+                                        width: 100%;
+                                        object-fit: cover;
+                                        object-position: center" />
+                            <div class="position-absolute bottom-0 start-0 bg-dark bg-opacity-75 text-white px-3 py-2">
+                                <span class="badge bg-info">Modern Era</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Karim Benzema</h5>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted"><i class="fas fa-futbol me-1"></i> Forward</span> <span class="text-muted"><i class="fas fa-calendar-alt me-1"></i> 2009-2023</span>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-futbol me-2 text-primary"></i>
+                                        <div>
+                                            <small class="text-muted d-block">Goals</small> <strong>354</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-shirt me-2 text-primary"></i>
+                                        <div>
+                                            <small class="text-muted d-block">Appearances</small> <strong>648</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="card-text">Ballon d'Or winner and key figure in Real Madrid's recent Champions League successes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- Footer -->
+        <footer class="footer mt-auto py-4">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <h5 class="text-white mb-3">About Real Madrid</h5>
+                        <p class="text-white-50">
+                            The most successful club in European football history, with a legacy of excellence and sporting achievement.
+                        </p>
+                    </div>
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <h5 class="text-white mb-3">Quick Links</h5>
+                        <ul class="list-unstyled footer-links">
+                            <li>
+                                <a href="{% url 'index' %}">Home</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'trophies' %}">Trophies</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'players' %}">Legendary Players</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'gallery' %}">Gallery</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'about' %}">About</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'contact' %}">Contact</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h5 class="text-white mb-3">Connect With Us</h5>
+                        <div class="social-links mb-3">
+                            <a href="https://www.facebook.com/RealMadrid"
+                               class="social-icon"
+                               target="_blank"
+                               rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a> <a href="https://twitter.com/realmadrid"
+    class="social-icon"
+    target="_blank"
+    rel="noopener noreferrer"><i class="fab fa-twitter"></i></a> <a href="https://www.instagram.com/realmadrid"
+    class="social-icon"
+    target="_blank"
+    rel="noopener noreferrer"><i class="fab fa-instagram"></i></a> <a href="https://www.youtube.com/realmadrid"
+    class="social-icon"
+    target="_blank"
+    rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+                        </div>
+                        <p class="text-white-50 mb-0">Subscribe to our newsletter:</p>
+                        <div class="input-group mt-2">
+                            <input type="email" class="form-control" placeholder="Email Address">
+                            <button class="btn btn-primary" type="button">Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+                <hr class="footer-divider">
+                <div class="text-center text-white-50">
+                    <p class="mb-0">Hala Madrid y Nada Mas!</p>
+                    <p class="copyright">(c) 2025-2026 Real Madrid History Showcase. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script> <script src="{% static 'js/players.js' %}"></script>
+    </body>
+</html>
+

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang='en'>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Contact Us - Real Madrid History</title> <!-- Favicon -->
+        <link rel="shortcut icon"
+              href="{% static 'images/logo/logo.png' %}"
+              type="image/x-icon">
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+              rel="stylesheet" />
+        <!-- Font Awesome Icons -->
+        <link rel="stylesheet"
+              href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
+              rel="stylesheet">
+        <!-- Custom CSS -->
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+    </head>
+    <body>
+        <!-- Navigation Bar -->
+        <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="{% url 'index' %}">
+                    <img src="{% static 'images/logo/logo.png' %}"
+                         alt="Real Madrid Logo"
+                         height="50"
+                         class="logo-glow" />
+                    <span class="brand-text ms-2">REAL MADRID</span> </a>
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'index' %}"><i class="fas fa-home"></i> Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'trophies' %}"><i class="fas fa-trophy"></i> Trophies</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'players' %}"><i class="fas fa-user"></i> Legendary Players</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'gallery' %}"><i class="fas fa-images"></i> Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'about' %}"><i class="fas fa-info-circle"></i> About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="{% url 'contact' %}"><i class="fas fa-envelope"></i> Contact</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle"
+                               href="#"
+                               role="button"
+                               data-bs-toggle="dropdown"> <i class="fas fa-user-circle"></i> Account </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                {% if request.user.is_authenticated %}
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'dashboard' %}">Dashboard</a>
+                                    </li>
+                                    <li>
+                                        <span class="dropdown-item-text text-muted">{{ request.user.username }}</span>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'logout' %}">Logout</a>
+                                    </li>
+                                {% else %}
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'login' %}">Login</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'register' %}">Register</a>
+                                    </li>
+                                {% endif %}
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- Page Header -->
+        <header class="page-header py-5"
+                style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('{% static 'images/stadium/bernabeu.jpg' %}')">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <h1 class="text-white mb-3">Contact Us</h1>
+                        <p class="lead text-white-50">Get in touch with the team behind Real Madrid History Showcase</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Contact Section -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row">
+                    <!-- Contact Form -->
+                    <div class="col-lg-8">
+                        <div class="content-card mb-4 mb-lg-0">
+                            <h2 class="section-heading">Get in Touch</h2>
+                            <div class="section-divider"></div>
+                            {% if messages %}
+                                {% for message in messages %}
+                                    <div class="alert alert-{{ message.tags|default:'info' }}" role="alert">{{ message }}</div>
+                                {% endfor %}
+                            {% endif %}
+                            <form id="contactForm"
+                                  class="contact-form"
+                                  method="post"
+                                  action="{% url 'contact' %}">
+                                {% csrf_token %}
+                                <div class="alert alert-success d-none" id="submitSuccessMessage">
+                                    <i class="fas fa-check-circle me-2"></i>Thank you! Your message has been sent successfully.
+                                </div>
+                                <div class="alert alert-danger d-none" id="submitErrorMessage">
+                                    <i class="fas fa-times-circle me-2"></i>Error sending message. Please try again later.
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="name" class="form-label">Your Name</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                            <input type="text"
+                                                   class="form-control"
+                                                   id="name"
+                                                   name="name"
+                                                   placeholder="Enter your name"
+                                                   required>
+                                        </div>
+                                        <div class="invalid-feedback">Please enter your name.</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="email" class="form-label">Email Address</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                            <input type="email"
+                                                   class="form-control"
+                                                   id="email"
+                                                   name="email"
+                                                   placeholder="Enter your email"
+                                                   required>
+                                        </div>
+                                        <div class="invalid-feedback">Please enter a valid email address.</div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="subject" class="form-label">Subject</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-tag"></i></span>
+                                        <input type="text"
+                                               class="form-control"
+                                               id="subject"
+                                               name="subject"
+                                               placeholder="Enter message subject"
+                                               required>
+                                    </div>
+                                    <div class="invalid-feedback">Please enter a subject.</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">Message</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-comment"></i></span> <textarea class="form-control"
+           id="message"
+           name="message"
+           rows="5"
+           placeholder="Enter your message"
+           required></textarea>
+                                    </div>
+                                    <div class="invalid-feedback">Please enter your message.</div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input"
+                                               type="checkbox"
+                                               id="privacyPolicy"
+                                               name="privacyPolicy"
+                                               required>
+                                        <label class="form-check-label" for="privacyPolicy">
+                                            I agree with the <a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">privacy policy</a>
+                                        </label>
+                                        <div class="invalid-feedback">You must agree before submitting.</div>
+                                    </div>
+                                </div>
+                                <div class="d-grid">
+                                    <button class="btn btn-primary btn-lg" type="submit" id="submitButton">
+                                        <i class="fas fa-paper-plane me-2"></i>Send Message
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <!-- Contact Info Sidebar -->
+                    <div class="col-lg-4">
+                        <div class="sidebar-card mb-4">
+                            <div class="card-header">
+                                <h3>
+                                    <i class="fas fa-info-circle"></i> Contact Information
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="contact-item d-flex mb-4">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div class="contact-details ms-3">
+                                        <h5 class="mb-1">Our Location</h5>
+                                        <p class="mb-0">
+                                            Santiago Bernabeu Stadium
+                                            <br>
+                                            Av. de Concha Espina, 1
+                                            <br>
+                                            28036 Madrid, Spain
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="contact-item d-flex mb-4">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-phone-alt"></i>
+                                    </div>
+                                    <div class="contact-details ms-3">
+                                        <h5 class="mb-1">Phone Number</h5>
+                                        <p class="mb-0">
+                                            <a href="tel:+34123456789">+34 123 456 789</a>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="contact-item d-flex mb-4">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div class="contact-details ms-3">
+                                        <h5 class="mb-1">Email Address</h5>
+                                        <p class="mb-0">
+                                            <a href="mailto:info@realmadridhistory.com">info@realmadridhistory.com</a>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="contact-item d-flex">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="contact-details ms-3">
+                                        <h5 class="mb-1">Operating Hours</h5>
+                                        <p class="mb-0">
+                                            Monday - Friday: 9:00 AM - 6:00 PM
+                                            <br>
+                                            Saturday: 10:00 AM - 4:00 PM
+                                            <br>
+                                            Sunday: Closed
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sidebar-card">
+                            <div class="card-header">
+                                <h3>
+                                    <i class="fas fa-share-alt"></i> Connect With Us
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <p>Follow us on social media for the latest updates, news, and exclusive content.</p>
+                                <div class="social-links-large d-flex justify-content-center gap-3">
+                                    <a href="https://www.facebook.com/RealMadrid"
+                                       class="social-icon-large d-flex align-items-center justify-content-center"
+                                       target="_blank"
+                                       rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="https://twitter.com/realmadrid"
+                                       class="social-icon-large d-flex align-items-center justify-content-center"
+                                       target="_blank"
+                                       rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+                                    <a href="https://www.instagram.com/realmadrid"
+                                       class="social-icon-large d-flex align-items-center justify-content-center"
+                                       target="_blank"
+                                       rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                                    <a href="https://www.youtube.com/realmadrid"
+                                       class="social-icon-large d-flex align-items-center justify-content-center"
+                                       target="_blank"
+                                       rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Map Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-4">
+                    <h2 class="section-heading">Find Us</h2>
+                    <div class="section-divider mx-auto"></div>
+                    <p class="lead">Visit the historical Santiago Bernabeu Stadium</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="map-container shadow">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3036.038197433033!2d-3.6905472!3d40.4530387!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd422eb8818df341%3A0x9e9b5d121e9212!2sSantiago%20Bernab%C3%A9u%20Stadium!5e0!3m2!1sen!2sus!4v1651660262349!5m2!1sen!2sus"
+                                width="100%"
+                                height="450"
+                                style="border:0"
+                                allowfullscreen=""
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- FAQ Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-4">
+                    <h2 class="section-heading">Frequently Asked Questions</h2>
+                    <div class="section-divider mx-auto"></div>
+                    <p class="lead">Find answers to common questions about our website and services</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#collapseOne"
+                                        aria-expanded="true"
+                                        aria-controls="collapseOne">Is this an official Real Madrid website?</button>
+                            </h2>
+                            <div id="collapseOne"
+                                 class="accordion-collapse collapse show"
+                                 aria-labelledby="headingOne"
+                                 data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    No, this is a fan-created website dedicated to showcasing the rich history and achievements of Real Madrid Club de Futbol While we strive for accuracy, we are not officially affiliated with Real Madrid.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#collapseTwo"
+                                        aria-expanded="false"
+                                        aria-controls="collapseTwo">
+                                    How can I contribute content to the website?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo"
+                                 class="accordion-collapse collapse"
+                                 aria-labelledby="headingTwo"
+                                 data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We welcome contributions from passionate fans! If you have historical information, rare photographs, or stories related to Real Madrid that you'd like to share, please contact us using the form above. Our team will review your submission and get back to you.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#collapseThree"
+                                        aria-expanded="false"
+                                        aria-controls="collapseThree">Can I use images from this website?</button>
+                            </h2>
+                            <div id="collapseThree"
+                                 class="accordion-collapse collapse"
+                                 aria-labelledby="headingThree"
+                                 data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    The images on this website are collected from various sources and may be subject to copyright. We do not grant permission to use, reproduce, or distribute these images. If you wish to use any content from this website, please contact us for proper attribution and permission.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed"
+                                        type="button"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#collapseFour"
+                                        aria-expanded="false"
+                                        aria-controls="collapseFour">How often is the content updated?</button>
+                            </h2>
+                            <div id="collapseFour"
+                                 class="accordion-collapse collapse"
+                                 aria-labelledby="headingFour"
+                                 data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We strive to update our content regularly, especially after significant events, trophy wins, or milestones. Our team works diligently to keep information accurate and current. If you notice any outdated information, please let us know.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="footer mt-auto py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5 class="text-white mb-3">About Real Madrid</h5>
+                    <p class="text-white-50">
+                        The most successful club in European football history, with a legacy of excellence and sporting achievement.
+                    </p>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5 class="text-white mb-3">Quick Links</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li>
+                            <a href="{% url 'index' %}">Home</a>
+                        </li>
+                        <li>
+                            <a href="{% url 'trophies' %}">Trophies</a>
+                        </li>
+                        <li>
+                            <a href="{% url 'players' %}">Legendary Players</a>
+                        </li>
+                        <li>
+                            <a href="{% url 'gallery' %}">Gallery</a>
+                        </li>
+                        <li>
+                            <a href="{% url 'about' %}">About</a>
+                        </li>
+                        <li>
+                            <a href="{% url 'contact' %}">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="text-white mb-3">Connect With Us</h5>
+                    <div class="social-links mb-3">
+                        <a href="https://www.facebook.com/RealMadrid"
+                           class="social-icon"
+                           target="_blank"
+                           rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a> <a href="https://twitter.com/realmadrid"
+    class="social-icon"
+    target="_blank"
+    rel="noopener noreferrer"><i class="fab fa-twitter"></i></a> <a href="https://www.instagram.com/realmadrid"
+    class="social-icon"
+    target="_blank"
+    rel="noopener noreferrer"><i class="fab fa-instagram"></i></a> <a href="https://www.youtube.com/realmadrid"
+    class="social-icon"
+    target="_blank"
+    rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <p class="text-white-50 mb-0">Subscribe to our newsletter:</p>
+                    <div class="input-group mt-2">
+                        <input type="email" class="form-control" placeholder="Email Address">
+                        <button class="btn btn-primary" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="text-center text-white-50">
+                <p class="mb-0">Hala Madrid y Nada Mas!</p>
+                <p class="copyright">(c) 2025-2026 Real Madrid History Showcase. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Privacy Policy Modal -->
+    <div class="modal fade"
+         id="privacyModal"
+         tabindex="-1"
+         aria-labelledby="privacyModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="privacyModalLabel">Privacy Policy</h5>
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h4>Information Collection and Use</h4>
+                    <p>
+                        We collect personal information such as your name and email address when you submit a form on our website. This information is used solely to respond to your inquiries and provide you with the requested services.
+                    </p>
+                    <h4>Data Protection</h4>
+                    <p>
+                        We implement appropriate security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction.
+                    </p>
+                    <h4>Cookies and Tracking</h4>
+                    <p>
+                        Our website may use cookies to enhance your experience. You can choose to disable cookies in your browser settings, although this may affect the functionality of the website.
+                    </p>
+                    <h4>Third-Party Disclosure</h4>
+                    <p>
+                        We do not sell, trade, or otherwise transfer your personal information to outside parties unless we provide you with advance notice or are required by law to do so.
+                    </p>
+                    <h4>Consent</h4>
+                    <p>By using our website, you consent to our privacy policy.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Bootstrap JS --> <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script> <!-- Custom JS --> <script src="{% static 'js/contact.js' %}"></script>
+</body>
+</html>
+

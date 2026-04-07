@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang='en'>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description"
+              content="Explore the rich history and achievements of Real Madrid through our photo gallery" />
+        <meta name="keywords"
+              content="Real Madrid, gallery, photos, achievements, history" />
+        <link rel="shortcut icon"
+              href="{% static 'images/logo/logo.png' %}"
+              type="image/x-icon" />
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+              rel="stylesheet" />
+        <!-- Font Awesome Icons -->
+        <link rel="stylesheet"
+              href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+        <!-- PhotoSwipe 4 CSS -->
+        <link rel="stylesheet"
+              href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css" />
+        <link rel="stylesheet"
+              href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css" />
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
+              rel="stylesheet" />
+        <!-- Custom CSS -->
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+        <link rel="stylesheet" href="{% static 'css/gallery.css' %}" />
+    </head>
+    <body>
+        <!-- Navigation Bar -->
+        <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="{% url 'index' %}">
+                    <img src="{% static 'images/logo/logo.png' %}"
+                         alt="Real Madrid Logo"
+                         height="50"
+                         class="logo-glow" />
+                    <span class="brand-text ms-2">REAL MADRID</span> </a>
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'index' %}"><i class="fas fa-home"></i> Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'trophies' %}"><i class="fas fa-trophy"></i> Trophies</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'players' %}"><i class="fas fa-user"></i> Legendary Players</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="{% url 'gallery' %}"><i class="fas fa-images"></i> Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'about' %}"><i class="fas fa-info-circle"></i> About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'contact' %}"><i class="fas fa-envelope"></i> Contact</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle"
+                               href="#"
+                               role="button"
+                               data-bs-toggle="dropdown"> <i class="fas fa-user-circle"></i> Account </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                {% if request.user.is_authenticated %}
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'dashboard' %}">Dashboard</a>
+                                    </li>
+                                    <li>
+                                        <span class="dropdown-item-text text-muted">{{ request.user.username }}</span>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'logout' %}">Logout</a>
+                                    </li>
+                                {% else %}
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'login' %}">Login</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{% url 'register' %}">Register</a>
+                                    </li>
+                                {% endif %}
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- Page Header -->
+        <header class="page-header py-5"
+                style="background-image: linear-gradient( rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7) ), url('{% static 'images/stadium/bernabeu.jpg' %}')">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <h1 class="text-white mb-3">Image Gallery</h1>
+                        <p class="lead text-white-50">Explore the visual history of Real Madrid through our curated collection of images</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Gallery Section -->
+        <section class="py-5">
+            <div class="container">
+                <!-- Gallery Filter -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="gallery-filter text-center">
+                            <button class="btn btn-outline-primary active me-2 mb-2" data-filter="*">All</button>
+                            <button class="btn btn-outline-primary me-2 mb-2" data-filter=".stadium">Stadium</button>
+                            <button class="btn btn-outline-primary me-2 mb-2" data-filter=".trophy">Trophies</button>
+                            <button class="btn btn-outline-primary me-2 mb-2" data-filter=".player">Players</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Gallery Grid -->
+                <div class="row gallery-container" id="gallery">
+                    <!-- Stadium Images -->
+                    <div class="col-md-6 col-lg-4 mb-4 gallery-item stadium">
+                        <a href="{% static 'images/stadium/bernabeu-exterior.jpg' %}"
+                           class="gallery-link">
+                            <img src="{% static 'images/stadium/bernabeu-exterior.jpg' %}"
+                                 alt="Santiago Bernabeu Exterior"
+                                 class="img-fluid rounded" />
+                            <div class="gallery-caption">
+                                <h5>Santiago Bernabeu Exterior</h5>
+                                <p>The iconic home of Real Madrid</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4 gallery-item stadium">
+                        <a href="{% static 'images/stadium/bernabeu-interior.jpg' %}"
+                           class="gallery-link">
+                            <img src="{% static 'images/stadium/bernabeu-interior.jpg' %}"
+                                 alt="Santiago Bernabeu Interior"
+                                 class="img-fluid rounded" />
+                            <div class="gallery-caption">
+                                <h5>Santiago Bernabeu Interior</h5>
+                                <p>Inside the legendary stadium</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4 gallery-item stadium">
+                        <a href="{% static 'images/stadium/bernabeu.jpg' %}"
+                           class="gallery-link">
+                            <img src="{% static 'images/stadium/bernabeu.jpg' %}"
+                                 alt="Bernabeu Stadium"
+                                 class="img-fluid rounded" />
+                            <div class="gallery-caption">
+                                <h5>Bernabeu Stadium</h5>
+                                <p>A view of the stadium during a match</p>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Trophy Images -->
+                    <div class="col-md-6 col-lg-4 mb-4 gallery-item trophy">
+                        <a href="{% static 'images/trophy/champions-league-trophy.jpg' %}"
+                           class="gallery-link">
+                            <img src="{% static 'images/trophy/champions-league-trophy.jpg' %}"
+                                 alt="Champions League Trophy"
+                                 class="img-fluid rounded" />
+                            <div class="gallery-caption">
+                                <h5>Champions League Trophy</h5>
+                                <p>The coveted European Cup</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4 gallery-item trophy">
+                        <a href="{% static 'images/trophy/la-liga-trophy.jpg' %}"
+                           class="gallery-link">
+                            <img src="{% static 'images/trophy/la-liga-trophy.jpg' %}"
+                                 alt="La Liga Trophy"
+                                 class="img-fluid rounded" />
+                            <div class="gallery-caption">
+                                <h5>La Liga Trophy</h5>
+                                <p>Spanish League Championship</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4 gallery-item trophy">
+                        <a href="{% static 'images/trophy/copa-del-rey.jpg' %}"
+                           class="gallery-link">
+                            <img src="{% static 'images/trophy/copa-del-rey.jpg' %}"
+                                 alt="Copa del Rey Trophy"
+                                 class="img-fluid rounded" />
+                            <div class="gallery-caption">
+                                <h5>Copa del Rey Trophy</h5>
+                                <p>Spanish domestic cup competition</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4 gallery-item trophy">
+                        <a href="{% static 'images/trophy/club-world-cup.jpg' %}"
+                           class="gallery-link">
+                            <img src="{% static 'images/trophy/club-world-cup.jpg' %}"
+                                 alt="FIFA Club World Cup"
+                                 class="img-fluid rounded" />
+                            <div class="gallery-caption">
+                                <h5>FIFA Club World Cup</h5>
+                                <p>Global tournament between continental champions</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4 gallery-item trophy">
+                        <a href="{% static 'images/trophy/supercopa.jpg' %}"
+                           class="gallery-link">
+                            <img src="{% static 'images/trophy/supercopa.jpg' %}"
+                                 alt="Supercopa de Espana"
+                                 class="img-fluid rounded" />
+                            <div class="gallery-caption">
+                                <h5>Supercopa de Espana</h5>
+                                <p>Spanish Super Cup</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4 gallery-item trophy">
+                        <a href="{% static 'images/trophy/europa-league.jpg' %}"
+                           class="gallery-link">
+                            <img src="{% static 'images/trophy/europa-league.jpg' %}"
+                                 alt="UEFA Europa League"
+                                 class="img-fluid rounded" />
+                            <div class="gallery-caption">
+                                <h5>UEFA Europa League</h5>
+                                <p>Formerly known as the UEFA Cup</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4 gallery-item trophy">
+                        <a href="{% static 'images/trophy/uefa-super-cup.jpg' %}"
+                           class="gallery-link">
+                            <img src="{% static 'images/trophy/uefa-super-cup.jpg' %}"
+                                 alt="UEFA Super Cup"
+                                 class="img-fluid rounded" />
+                            <div class="gallery-caption">
+                                <h5>UEFA Super Cup</h5>
+                                <p>Annual match between Champions League and Europa League winners</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4 gallery-item trophy">
+                        <a href="{% static 'images/trophy/intercontinental-cup.jpg' %}"
+                           class="gallery-link">
+                            <img src="{% static 'images/trophy/intercontinental-cup.jpg' %}"
+                                 alt="Intercontinental Cup"
+                                 class="img-fluid rounded" />
+                            <div class="gallery-caption">
+                                <h5>Intercontinental Cup</h5>
+                                <p>Historical matches between European and South American champions</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4 gallery-item trophy">
+                        <a href="{% static 'images/trophy/latin-cup.jpg' %}"
+                           class="gallery-link">
+                            <img src="{% static 'images/trophy/latin-cup.jpg' %}"
+                                 alt="Latin Cup"
+                                 class="img-fluid rounded" />
+                            <div class="gallery-caption">
+                                <h5>Latin Cup</h5>
+                                <p>Historical tournament between the champions of France, Italy, Portugal, and Spain</p>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- Player Images -->
+                    <div class="col-md-6 col-lg-4 mb-4 gallery-item player">
+                        <a href="{% static 'images/player/ronaldo-celebration.jpg' %}"
+                           class="gallery-link">
+                            <img src="{% static 'images/player/ronaldo-celebration.jpg' %}"
+                                 alt="Ronaldo Celebration"
+                                 class="img-fluid rounded" />
+                            <div class="gallery-caption">
+                                <h5>Cristiano Ronaldo</h5>
+                                <p>Iconic celebration from CR7</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4 gallery-item player">
+                        <a href="{% static 'images/player/benzema-goal.jpg' %}"
+                           class="gallery-link">
+                            <img src="{% static 'images/player/benzema-goal.jpg' %}"
+                                 alt="Benzema Goal"
+                                 class="img-fluid rounded" />
+                            <div class="gallery-caption">
+                                <h5>Karim Benzema</h5>
+                                <p>Scoring another crucial goal</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mb-4 gallery-item player">
+                        <a href="{% static 'images/player/legends.jpg' %}" class="gallery-link">
+                            <img src="{% static 'images/player/legends.jpg' %}"
+                                 alt="Real Madrid Legends"
+                                 class="img-fluid rounded" />
+                            <div class="gallery-caption">
+                                <h5>Club Legends</h5>
+                                <p>The greatest players in Real Madrid history</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Footer -->
+        <footer class="footer mt-auto py-4">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <h5 class="text-white mb-3">About Real Madrid</h5>
+                        <p class="text-white-50">
+                            The most successful club in European football history, with a legacy of excellence and sporting achievement.
+                        </p>
+                    </div>
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <h5 class="text-white mb-3">Quick Links</h5>
+                        <ul class="list-unstyled footer-links">
+                            <li>
+                                <a href="{% url 'index' %}">Home</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'trophies' %}">Trophies</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'players' %}">Legendary Players</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'gallery' %}">Gallery</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'about' %}">About</a>
+                            </li>
+                            <li>
+                                <a href="{% url 'contact' %}">Contact</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h5 class="text-white mb-3">Connect With Us</h5>
+                        <div class="social-links mb-3">
+                            <a href="https://www.facebook.com/RealMadrid"
+                               class="social-icon"
+                               target="_blank"
+                               rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a> <a href="https://twitter.com/realmadrid"
+    class="social-icon"
+    target="_blank"
+    rel="noopener noreferrer"><i class="fab fa-twitter"></i></a> <a href="https://www.instagram.com/realmadrid"
+    class="social-icon"
+    target="_blank"
+    rel="noopener noreferrer"><i class="fab fa-instagram"></i></a> <a href="https://www.youtube.com/realmadrid"
+    class="social-icon"
+    target="_blank"
+    rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+                        </div>
+                        <p class="text-white-50 mb-0">Subscribe to our newsletter:</p>
+                        <div class="input-group mt-2">
+                            <input type="email" class="form-control" placeholder="Email Address" />
+                            <button class="btn btn-primary" type="button">Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+                <hr class="footer-divider" />
+                <div class="text-center text-white-50">
+                    <p class="mb-0">Hala Madrid y Nada Mas!</p>
+                    <p class="copyright">(c) 2025-2026 Real Madrid History Showcase. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+        <!-- PhotoSwipe Container -->
+        <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+            <!-- Background of PhotoSwipe. It's a separate element as animating opacity is faster than rgba(). -->
+            <div class="pswp__bg"></div>
+            <!-- Slides wrapper with overflow:hidden. -->
+            <div class="pswp__scroll-wrap">
+                <!-- Container that holds slides. PhotoSwipe keeps only 3 of them in the DOM to save memory. Don't modify these 3 pswp__item elements, data is added later on. -->
+                <div class="pswp__container">
+                    <div class="pswp__item"></div>
+                    <div class="pswp__item"></div>
+                    <div class="pswp__item"></div>
+                </div>
+                <!-- Default (PhotoSwipeUI_Default) interface on top of sliding area. Can be changed. -->
+                <div class="pswp__ui pswp__ui--hidden">
+                    <div class="pswp__top-bar">
+                        <!-- Controls are self-explanatory. Order can be changed. -->
+                        <div class="pswp__counter"></div>
+                        <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                        <button class="pswp__button pswp__button--share" title="Share"></button>
+                        <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                        <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+                        <!-- Preloader demo https://codepen.io/dimsemenov/pen/yyBWoR --> <!-- element will get class pswp__preloader--active when preloader is running -->
+                        <div class="pswp__preloader">
+                            <div class="pswp__preloader__icn">
+                                <div class="pswp__preloader__cut">
+                                    <div class="pswp__preloader__donut"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                        <div class="pswp__share-tooltip"></div>
+                    </div>
+                    <button class="pswp__button pswp__button--arrow--left"
+                            title="Previous (arrow left)"></button>
+                    <button class="pswp__button pswp__button--arrow--right"
+                            title="Next (arrow right)"></button>
+                    <div class="pswp__caption">
+                        <div class="pswp__caption__center"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Bootstrap JS --> <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script> <!-- jQuery --> <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> <!-- Isotope for Gallery Filtering --> <script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js"></script> <!-- PhotoSwipe 4 JS --> <script src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"></script> <script src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"></script> <!-- Custom JS --> <script src="{% static 'js/gallery.js' %}"></script>
+    </body>
+</html>
+
